@@ -29,6 +29,7 @@ Boberopia:
   # Garden decorations: sky, window wood, leaves and the creatures' blush.
   boberopia-sky: "#A9DCF5"
   boberopia-sky-light: "#E4F6FD"
+  boberopia-sky-dark: "#2F7FB5"
   boberopia-wood: "#C8956A"
   boberopia-leaf: "#C8E6A0"
   boberopia-leaf-dark: "#B5DC8A"
