@@ -33,6 +33,9 @@ Boberopia:
   boberopia-wood: "#C8956A"
   boberopia-leaf: "#C8E6A0"
   boberopia-leaf-dark: "#B5DC8A"
+  # Readable inks on cream for the cards' green and amber text and icons.
+  boberopia-leaf-ink: "#3F8A3D"
+  boberopia-heat-ink: "#C25E22"
   boberopia-cheek: "#FF9FA8"
   boberopia-petal: "#FFB7C5"
 

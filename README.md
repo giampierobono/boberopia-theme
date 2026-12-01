@@ -73,7 +73,8 @@ variables, so it applies in every mode.
 | `--boberopia-butter` | `#FFE08A` | `--boberopia-leaf-dark` | `#B5DC8A` |
 | `--boberopia-beige` | `#E6D8C3` | `--boberopia-cheek` | `#FF9FA8` |
 | `--boberopia-cream` | `#FFF8EC` | `--boberopia-petal` | `#FFB7C5` |
-| `--boberopia-sky-dark` | `#2F7FB5` | | |
+| `--boberopia-sky-dark` | `#2F7FB5` | `--boberopia-leaf-ink` | `#3F8A3D` |
+| `--boberopia-heat-ink` | `#C25E22` | | |
 
 ## Pairs with Boberopia Cards
 
