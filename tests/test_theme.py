@@ -196,3 +196,55 @@ def test_hacs_json():
     with (ROOT / "hacs.json").open() as f:
         h = json.load(f)
     assert h == {"name": "Boberopia", "render_readme": True, "homeassistant": "2025.5.0"}
+
+
+TERMINAL_KEYS = json.loads((ROOT / "tests/fixtures/terminal-theme-keys.json").read_text())
+# Terminal keys this theme leaves out, each with the reason.
+TERMINAL_EXCLUDED = {
+    "card-mod-card": "terminal-only decoration",
+    "card-mod-sidebar": "terminal-only decoration",
+    "card-mod-theme": "terminal-only decoration",
+    **{
+        name: "terminal palette variable, not a Home Assistant key; Boberopia exposes its own --boberopia-* palette"
+        for name in (
+            "bober-amber",
+            "bober-bright",
+            "bober-cyan",
+            "bober-dim",
+            "bober-font",
+            "bober-green",
+            "bober-red",
+            "bober-text",
+        )
+    },
+}
+
+
+def test_covers_terminal_variables():
+    missing = [k for k in TERMINAL_KEYS if k not in LIGHT and k not in TERMINAL_EXCLUDED]
+    assert not missing, f"terminal variables not themed: {missing}"
+    assert all(k in TERMINAL_KEYS for k in TERMINAL_EXCLUDED), "stale exclusion"
+
+
+def test_rgb_keys_match_their_hex():
+    for key, value in LIGHT.items():
+        base = LIGHT.get(key[4:]) if key.startswith("rgb-") else None
+        if base and base.startswith("#"):
+            assert value == ", ".join(str(int(base[i:i + 2], 16)) for i in (1, 3, 5)), key
+
+
+@pytest.mark.parametrize(
+    ("fg", "bg"),
+    [
+        ("mdc-dialog-content-ink-color", "ha-dialog-surface-background"),
+        ("input-ink-color", "input-fill-color"),
+        ("sidebar-selected-text-color", "sidebar-background-color"),
+    ],
+)
+def test_surface_text_contrast(fg, bg):
+    assert contrast(LIGHT[fg], LIGHT[bg]) >= 4.5, (fg, bg)
+
+
+def test_code_syntax_contrast():
+    for key in (k for k in LIGHT if k.startswith("codemirror-")):
+        assert contrast(LIGHT[key], LIGHT["code-editor-background-color"]) >= 3, key

@@ -53,6 +53,7 @@ Boberopia:
       ha-card-border-color: "#5A4636"
       ha-card-box-shadow: "0 7px 0 #5A4636"
       ha-card-header-color: "var(--boberopia-ink)"
+      ha-card-header-font-size: 18px
       divider-color: "rgba(90,70,54,0.18)"
       clear-background-color: "#FFF8EC"
 
@@ -62,6 +63,7 @@ Boberopia:
       # HA 2025.5+ reads these instead of primary-font-family.
       ha-font-family-body: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
       ha-font-family-heading: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
+      ha-font-family-code: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
       ha-font-family-longform: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
       paper-font-common-base_-_font-family: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
       mdc-typography-font-family: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
@@ -203,3 +205,11 @@ Boberopia:
       markdown-code-background-color: "rgba(90,70,54,0.08)"
       code-editor-background-color: "#FBF2E3"
       scrollbar-thumb-color: "rgba(90,70,54,0.35)"
+      # Code editor syntax colours: readable inks on the cream editor, each a
+      # palette token (the comment uses the secondary text brown).
+      codemirror-keyword: "#2F7FB5"   # sky-dark
+      codemirror-property: "#3F8A3D"  # leaf-ink
+      codemirror-string: "#C25E22"    # heat-ink
+      codemirror-number: "#C25E22"    # heat-ink
+      codemirror-comment: "#7A6452"   # secondary text
+      codemirror-atom: "#2F7FB5"      # sky-dark
