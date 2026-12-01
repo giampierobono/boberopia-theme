@@ -4,7 +4,12 @@ A cozy, light Home Assistant theme: a mint page dotted with white studs, cream
 cards with a warm brown outline and a solid brick shadow, a leaf-green header,
 a cream sidebar and rounded type. Set app-wide, it restyles the whole frontend
 (dashboards, dialogs, settings pages, forms); set per view, it styles that
-view's content. It needs no card-mod.
+view's content. It needs no card-mod, and it exposes its palette as
+`--boberopia-*` CSS variables.
+
+## Screenshots
+
+<!-- screenshots: plan 5 -->
 
 ## What it sets
 
@@ -27,27 +32,39 @@ view's content. It needs no card-mod.
 - **Forms, dialogs, tables:** warm cream surfaces and brown borders instead of
   Home Assistant's greys and blues.
 
-The theme is light only. It requires Home Assistant 2025.5.0 or newer.
-
 ## Installation
 
-HACS support comes later. For now, install it by hand:
+### Prerequisite
+
+The theme appears only if `configuration.yaml` loads themes:
+
+```yaml
+frontend:
+  themes: !include_dir_merge_named themes
+```
+
+After installing, reload themes (the `frontend.reload_themes` action) or
+restart Home Assistant.
+
+### HACS, as a custom repository
+
+The theme is not in the HACS store yet, so add it as a custom repository.
+
+1. In HACS, open the menu and choose **Custom repositories**.
+2. Add this repository's GitHub address with category **Theme**.
+3. Install **Boberopia** and restart Home Assistant (or reload themes).
+
+### Manual
 
 1. Copy `themes/boberopia.yaml` into `<config>/themes/`.
-2. Make sure `configuration.yaml` loads themes:
-
-   ```yaml
-   frontend:
-     themes: !include_dir_merge_named themes
-   ```
-
+2. Make sure `configuration.yaml` loads themes, as above.
 3. Run **Developer tools > Actions > frontend.reload_themes**.
 
 ## Usage
 
-- **App-wide, per device:** Profile > Theme > **Boberopia**.
-- **App-wide, for everyone:** call the `frontend.set_theme` action with
-  `name: Boberopia`.
+Pick whichever way suits you; the theme never switches itself on.
+
+- **Per device:** Profile > Theme > **Boberopia**.
 - **Per view:**
 
   ```yaml
@@ -56,33 +73,58 @@ HACS support comes later. For now, install it by hand:
       theme: Boberopia
   ```
 
+- **For everyone, if you wish:** the `frontend.set_theme` action with
+  `name: Boberopia` is yours to call, from an automation or Developer tools.
+
+## Light only
+
+Boberopia has one cozy look and no dark mode. It stays light even when your
+profile is set to dark, and it requires Home Assistant 2025.5.0 or newer.
+
 ## Palette variables
 
 The palette is exposed at the top level of the theme as `--boberopia-*` CSS
-variables, so it applies in every mode.
+variables, so it applies in every mode. The values match the card set's
+palette, hex for hex.
 
-| Variable | Value | Variable | Value |
-| --- | --- | --- | --- |
-| `--boberopia-card` | `#FFF8EC` | `--boberopia-fine` | `#7FC77F` |
-| `--boberopia-outline` | `#5A4636` | `--boberopia-watch` | `#F2C94C` |
-| `--boberopia-ink` | `#4A3828` | `--boberopia-alert` | `#E8655A` |
-| `--boberopia-muted` | `#8A7462` | `--boberopia-sky` | `#A9DCF5` |
-| `--boberopia-page` | `#C6E8C4` | `--boberopia-sky-light` | `#E4F6FD` |
-| `--boberopia-mint` | `#BDE7C8` | `--boberopia-wood` | `#C8956A` |
-| `--boberopia-peach` | `#FFCBA8` | `--boberopia-leaf` | `#C8E6A0` |
-| `--boberopia-butter` | `#FFE08A` | `--boberopia-leaf-dark` | `#B5DC8A` |
-| `--boberopia-beige` | `#E6D8C3` | `--boberopia-cheek` | `#FF9FA8` |
-| `--boberopia-cream` | `#FFF8EC` | `--boberopia-petal` | `#FFB7C5` |
-| `--boberopia-sky-dark` | `#2F7FB5` | `--boberopia-leaf-ink` | `#3F8A3D` |
-| `--boberopia-heat-ink` | `#C25E22` | | |
+| Variable | Value | Used for |
+| --- | --- | --- |
+| `--boberopia-alert` | `#E8655A` | Energy bars when something needs you. |
+| `--boberopia-beige` | `#E6D8C3` | Button fill, and the dusty look of idle or unavailable devices. |
+| `--boberopia-butter` | `#FFE08A` | Button fill, and the glow of things that are on. |
+| `--boberopia-card` | `#FFF8EC` | The card surface. |
+| `--boberopia-cheek` | `#FF9FA8` | The creatures' blush. |
+| `--boberopia-cream` | `#FFF8EC` | Button fill. |
+| `--boberopia-fine` | `#7FC77F` | Energy bars when all is fine. |
+| `--boberopia-heat-ink` | `#C25E22` | A readable orange on cream, for warm text and icons. |
+| `--boberopia-ink` | `#4A3828` | Main text on cards. |
+| `--boberopia-leaf` | `#C8E6A0` | Garden decoration: leaves. |
+| `--boberopia-leaf-dark` | `#B5DC8A` | Garden decoration: darker leaves. |
+| `--boberopia-leaf-ink` | `#3F8A3D` | A readable green on cream, for green text and icons. |
+| `--boberopia-mint` | `#BDE7C8` | Button fill. |
+| `--boberopia-muted` | `#8A7462` | Muted text in the palette; the theme uses a slightly darker brown for secondary text. |
+| `--boberopia-outline` | `#5A4636` | The card outline and the colour of its solid shadow. |
+| `--boberopia-page` | `#C6E8C4` | The mint page behind the cards, with its white studs. |
+| `--boberopia-peach` | `#FFCBA8` | Button fill. |
+| `--boberopia-petal` | `#FFB7C5` | Garden decoration: petals. |
+| `--boberopia-sky` | `#A9DCF5` | Garden decoration: sky. |
+| `--boberopia-sky-dark` | `#2F7FB5` | A deep sky blue that reads on cream, for blue text and icons. |
+| `--boberopia-sky-light` | `#E4F6FD` | Garden decoration: pale sky. |
+| `--boberopia-watch` | `#F2C94C` | Energy bars when something deserves an eye. |
+| `--boberopia-wood` | `#C8956A` | Garden decoration: window wood. |
 
-## Pairs with Boberopia Cards
+## Works with or without Boberopia Cards
 
-Boberopia Cards is the companion card set. The cards read these variables
-with the same values as fallbacks, so they look the same without the theme;
-the theme brings the rest of the frontend along.
+[Boberopia Cards](https://github.com/giampierobono/boberopia-cards) is the
+companion card set, with original creatures living on the cards. The cards read
+the variables above with the same values as fallbacks, so they look the same
+without the theme, and the theme looks right without the cards (the rounded
+fallback fonts show instead of Fredoka). Together, the theme brings the rest of
+the frontend along.
 
-## Development
+## Contributing
+
+Small fixes and kind suggestions are welcome as issues or pull requests.
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install pytest pyyaml yamllint
@@ -94,8 +136,9 @@ The theme palette is checked against `tests/fixtures/cards-palette.json`, a
 snapshot of the cards' `src/shared/palette.ts`. When the cards palette
 changes, refresh it with `tools/sync-palette.sh <path-to-boberopia-cards>`.
 The test that compares the snapshot with a `boberopia-cards` checkout next to
-this repo is skipped when there is none. Keep private words out of the repo by listing them in
-`BOBEROPIA_FORBIDDEN_WORDS="word1,word2"` when running the tests.
+this repo is skipped when there is none. Keep private words out of the repo by
+listing them in `BOBEROPIA_FORBIDDEN_WORDS="word1,word2"` when running the
+tests.
 
 `tools/deploy-dev.sh` copies the theme to a Home Assistant for a quick look
 and reloads the themes. Set `BOBEROPIA_THEME_TARGET` (an absolute folder named

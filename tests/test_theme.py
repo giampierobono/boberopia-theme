@@ -243,3 +243,10 @@ def test_code_syntax_contrast():
     assert keys, "no codemirror-* keys to check"
     for key in keys:
         assert contrast(LIGHT[key], LIGHT["code-editor-background-color"]) >= 3, key
+
+
+def test_readme_lists_every_palette_token():
+    readme = (ROOT / "README.md").read_text()
+    snapshot = json.loads(SNAPSHOT.read_text())
+    missing = [key for key in snapshot if f"`--{key}`" not in readme]
+    assert not missing, missing
