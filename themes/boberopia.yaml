@@ -88,9 +88,9 @@ Boberopia:
       rgb-text-primary-color: "255, 255, 255"
       rgb-card-background-color: "255, 248, 236"
       mdc-theme-primary: "#0B7A70"
-      mdc-theme-secondary: "#F08A4B"
+      mdc-theme-secondary: "#C25E22"
       mdc-theme-on-primary: "#FFFFFF"
-      mdc-theme-on-secondary: "#4A3828"
+      mdc-theme-on-secondary: "#FFFFFF"
       success-color: "#2F7A3B"
       warning-color: "#965A0C"
       error-color: "#C2453A"
@@ -98,6 +98,8 @@ Boberopia:
 
       # Entity states: warm butter-yellow when on, soft brown when off, faded
       # beige when unavailable; covers are leaf green open and wood closed.
+      # The on and unavailable icon colours match Home Assistant's own faint
+      # defaults on purpose: icons stay quiet, the state colours carry the mood.
       state-icon-color: "#8A7462"
       state-icon-active-color: "#F2C94C"
       state-active-color: "#F2C94C"
@@ -111,7 +113,7 @@ Boberopia:
       state-cover-closed-color: "#C8956A"
       state-cover-active-color: "#7FC77F"
       state-cover-inactive-color: "#C8956A"
-      state-valve-active-color: "#4FA3D9"
+      state-valve-active-color: "#2F7FB5"
       paper-item-icon-color: "#8A7462"
       paper-item-icon-active-color: "#F2C94C"
 
@@ -140,7 +142,9 @@ Boberopia:
       dialog-backdrop-color: "rgba(74,56,40,0.45)"
 
       # Forms, switches and sliders.
-      input-fill-color: "#F6EDDD"
+      # Input fills are a pale cream tint (not a palette hex) so the teal label and
+      # links keep 4.5:1 on them while the field still stands out from the card.
+      input-fill-color: "#FBF2E3"
       input-disabled-fill-color: "#F1E8D8"
       input-ink-color: "#4A3828"
       input-label-ink-color: "#7A6452"
@@ -150,12 +154,12 @@ Boberopia:
       input-outlined-idle-border-color: "#A89580"
       input-outlined-hover-border-color: "#5A4636"
       input-dropdown-icon-color: "#8A7462"
-      mdc-text-field-fill-color: "#F6EDDD"
+      mdc-text-field-fill-color: "#FBF2E3"
       mdc-text-field-ink-color: "#4A3828"
       mdc-text-field-label-ink-color: "#7A6452"
       mdc-text-field-idle-line-color: "#A89580"
       mdc-text-field-hover-line-color: "#5A4636"
-      mdc-select-fill-color: "#F6EDDD"
+      mdc-select-fill-color: "#FBF2E3"
       mdc-select-ink-color: "#4A3828"
       mdc-select-label-ink-color: "#7A6452"
       mdc-select-idle-line-color: "#A89580"
@@ -166,12 +170,12 @@ Boberopia:
       switch-checked-button-color: "#0B7A70"
       switch-checked-track-color: "#0B7A70"
       switch-unchecked-button-color: "#FFF8EC"
-      switch-unchecked-track-color: "#B5A592"
+      switch-unchecked-track-color: "#8A7462"
       slider-color: "#0B7A70"
-      slider-track-color: "#E6D8C3"
+      slider-track-color: "#A89580"
       paper-slider-knob-color: "#0B7A70"
       paper-slider-active-color: "#0B7A70"
-      ha-color-form-background: "#F6EDDD"
+      ha-color-form-background: "#FBF2E3"
       ha-color-form-background-hover: "#F0E4CF"
       ha-color-form-background-disabled: "#F1E8D8"
 

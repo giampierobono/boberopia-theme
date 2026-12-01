@@ -232,13 +232,38 @@ def test_rgb_keys_match_their_hex():
         ("mdc-dialog-content-ink-color", "ha-dialog-surface-background"),
         ("input-ink-color", "input-fill-color"),
         ("sidebar-selected-text-color", "sidebar-background-color"),
+        ("input-label-ink-color", "input-fill-color"),
+        ("primary-color", "input-fill-color"),
+        ("primary-color", "ha-color-form-background"),
     ],
 )
 def test_surface_text_contrast(fg, bg):
     assert contrast(LIGHT[fg], LIGHT[bg]) >= 4.5, (fg, bg)
 
 
+def test_secondary_colour_contrast():
+    # heat-ink is the best orange that stays warm; neither white nor cream
+    # reaches 4.5:1 on it (white 4.27, cream 4.04), so the label text on it
+    # (bold button text) is held to 4:1 with white, the better of the two.
+    assert LIGHT["mdc-theme-secondary"] == T["boberopia-heat-ink"]
+    assert contrast(LIGHT["mdc-theme-on-secondary"], LIGHT["mdc-theme-secondary"]) >= 4
+    # Accent text and icons on the cream card.
+    assert contrast(LIGHT["mdc-theme-secondary"], LIGHT["card-background-color"]) >= 3
+
+
+def test_track_contrast():
+    cream = LIGHT["card-background-color"]
+    assert contrast(LIGHT["slider-track-color"], cream) >= 2
+    assert contrast(LIGHT["switch-unchecked-track-color"], cream) >= 3
+
+
+def test_valve_colour_is_palette():
+    assert LIGHT["state-valve-active-color"] == T["boberopia-sky-dark"]
+
+
 def test_code_syntax_contrast():
+    # The bar is 3:1, not 4.5:1: the palette's readable inks are tuned for 3:1
+    # on large or accent text, and code is a secondary surface.
     keys = [k for k in LIGHT if k.startswith("codemirror-")]
     assert keys, "no codemirror-* keys to check"
     for key in keys:
