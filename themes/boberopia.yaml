@@ -1,0 +1,200 @@
+# "Boberopia" theme: a cozy pastel garden of bricks. Mint stud page, cream
+# cards with a warm brown outline and a solid brick shadow, rounded type.
+# Apply it app-wide from Profile > Theme (per device) or the frontend.set_theme
+# action (default for everyone), or per view with `theme: Boberopia`.
+#
+# The palette sits at the top level as --boberopia-* variables, so it applies
+# in every mode and Boberopia Cards can read it. It mirrors the cards' palette
+# hex for hex. Home Assistant's own variables live under `modes: light:`;
+# declaring only a light mode keeps the theme light even when the profile or
+# the device asks for dark mode.
+
+Boberopia:
+  # Palette: the brick card and its text.
+  boberopia-card: "#FFF8EC"
+  boberopia-outline: "#5A4636"
+  boberopia-ink: "#4A3828"
+  boberopia-muted: "#8A7462"
+  # The mint page with its white studs.
+  boberopia-page: "#C6E8C4"
+  # Button fills.
+  boberopia-mint: "#BDE7C8"
+  boberopia-peach: "#FFCBA8"
+  boberopia-butter: "#FFE08A"
+  boberopia-beige: "#E6D8C3"
+  boberopia-cream: "#FFF8EC"
+  # Energy bar fills: fine, keep an eye, needs you.
+  boberopia-fine: "#7FC77F"
+  boberopia-watch: "#F2C94C"
+  boberopia-alert: "#E8655A"
+  # Garden decorations: sky, window wood, leaves and the creatures' blush.
+  boberopia-sky: "#A9DCF5"
+  boberopia-sky-light: "#E4F6FD"
+  boberopia-wood: "#C8956A"
+  boberopia-leaf: "#C8E6A0"
+  boberopia-leaf-dark: "#B5DC8A"
+  boberopia-cheek: "#FF9FA8"
+  boberopia-petal: "#FFB7C5"
+
+  modes:
+    light:
+      # Page and cards. The page is mint with white studs; every card is a
+      # cream brick with a 3px warm outline and a solid shadow below it.
+      primary-background-color: "#C6E8C4"
+      secondary-background-color: "#F6EDDD"
+      lovelace-background: "radial-gradient(circle at 14px 14px, rgba(255,255,255,0.5) 5px, transparent 6px) 0 0 / 28px 28px, #C6E8C4"
+      card-background-color: "#FFF8EC"
+      ha-card-background: "#FFF8EC"
+      ha-card-border-radius: 12px
+      ha-card-border-width: 3px
+      ha-card-border-color: "#5A4636"
+      ha-card-box-shadow: "0 7px 0 #5A4636"
+      ha-card-header-color: "var(--boberopia-ink)"
+      divider-color: "rgba(90,70,54,0.18)"
+      clear-background-color: "#FFF8EC"
+
+      # Text. Fredoka is registered on the page by the cards bundle; without
+      # it the rounded fallbacks show.
+      primary-font-family: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
+      # HA 2025.5+ reads these instead of primary-font-family.
+      ha-font-family-body: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
+      ha-font-family-heading: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
+      ha-font-family-longform: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
+      paper-font-common-base_-_font-family: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
+      mdc-typography-font-family: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
+      primary-text-color: "#4A3828"
+      secondary-text-color: "#8A7462"
+      disabled-text-color: "#B5A592"
+      text-primary-color: "#FFFFFF"
+      text-accent-color: "#4A3828"
+
+      # Accents: a deep teal for links, buttons and switches, warm peach-orange
+      # for the accent.
+      primary-color: "#0B7A70"
+      dark-primary-color: "#06615A"
+      light-primary-color: "#A6E3DB"
+      accent-color: "#F08A4B"
+      rgb-primary-color: "11, 122, 112"
+      rgb-accent-color: "240, 138, 75"
+      rgb-primary-text-color: "74, 56, 40"
+      rgb-secondary-text-color: "138, 116, 98"
+      rgb-text-primary-color: "255, 255, 255"
+      rgb-card-background-color: "255, 248, 236"
+      mdc-theme-primary: "#0B7A70"
+      mdc-theme-secondary: "#F08A4B"
+      mdc-theme-on-primary: "#FFFFFF"
+      mdc-theme-on-secondary: "#4A3828"
+      success-color: "#2F7A3B"
+      warning-color: "#965A0C"
+      error-color: "#C2453A"
+      info-color: "#0B7A70"
+
+      # Entity states: warm butter-yellow when on, soft brown when off, faded
+      # beige when unavailable; covers are leaf green open and wood closed.
+      state-icon-color: "#8A7462"
+      state-icon-active-color: "#F2C94C"
+      state-active-color: "#F2C94C"
+      state-inactive-color: "#8A7462"
+      state-on-color: "#F2C94C"
+      state-off-color: "#8A7462"
+      state-unavailable-color: "#E6D8C3"
+      state-light-active-color: "#F2C94C"
+      state-switch-active-color: "#F2C94C"
+      state-cover-open-color: "#7FC77F"
+      state-cover-closed-color: "#C8956A"
+      state-cover-active-color: "#7FC77F"
+      state-cover-inactive-color: "#C8956A"
+      state-valve-active-color: "#4FA3D9"
+      paper-item-icon-color: "#8A7462"
+      paper-item-icon-active-color: "#F2C94C"
+
+      # Top bar and sidebar: a leaf-green header with ink text, a cream sidebar.
+      app-header-background-color: "#8FBF68"
+      app-header-text-color: "#4A3828"
+      app-header-selection-bar-color: "#4A3828"
+      app-header-edit-background-color: "#C8956A"
+      app-header-edit-text-color: "#4A3828"
+      sidebar-background-color: "#FFF8EC"
+      sidebar-text-color: "#4A3828"
+      sidebar-icon-color: "#8A7462"
+      sidebar-selected-text-color: "#0B7A70"
+      sidebar-selected-icon-color: "#0B7A70"
+      sidebar-menu-button-text-color: "#4A3828"
+      sidebar-menu-button-background-color: "#FFF8EC"
+
+      # Dialogs (more-info, confirmations) and popup surfaces.
+      ha-dialog-surface-background: "#FFF8EC"
+      mdc-theme-surface: "#FFF8EC"
+      mdc-theme-on-surface: "#4A3828"
+      mdc-theme-text-primary-on-background: "#4A3828"
+      mdc-theme-text-secondary-on-background: "#8A7462"
+      mdc-dialog-heading-ink-color: "#4A3828"
+      mdc-dialog-content-ink-color: "#4A3828"
+      dialog-backdrop-color: "rgba(74,56,40,0.45)"
+
+      # Forms, switches and sliders.
+      input-fill-color: "#F6EDDD"
+      input-disabled-fill-color: "#F1E8D8"
+      input-ink-color: "#4A3828"
+      input-label-ink-color: "#8A7462"
+      input-disabled-ink-color: "#B5A592"
+      input-idle-line-color: "#A89580"
+      input-hover-line-color: "#5A4636"
+      input-outlined-idle-border-color: "#A89580"
+      input-outlined-hover-border-color: "#5A4636"
+      input-dropdown-icon-color: "#8A7462"
+      mdc-text-field-fill-color: "#F6EDDD"
+      mdc-text-field-ink-color: "#4A3828"
+      mdc-text-field-label-ink-color: "#8A7462"
+      mdc-text-field-idle-line-color: "#A89580"
+      mdc-text-field-hover-line-color: "#5A4636"
+      mdc-select-fill-color: "#F6EDDD"
+      mdc-select-ink-color: "#4A3828"
+      mdc-select-label-ink-color: "#8A7462"
+      mdc-select-idle-line-color: "#A89580"
+      mdc-select-dropdown-icon-color: "#8A7462"
+      mdc-checkbox-unchecked-color: "#8A7462"
+      mdc-radio-unchecked-color: "#8A7462"
+      switch-checked-color: "#0B7A70"
+      switch-checked-button-color: "#0B7A70"
+      switch-checked-track-color: "#0B7A70"
+      switch-unchecked-button-color: "#FFF8EC"
+      switch-unchecked-track-color: "#B5A592"
+      slider-color: "#0B7A70"
+      slider-track-color: "#E6D8C3"
+      paper-slider-knob-color: "#0B7A70"
+      paper-slider-active-color: "#0B7A70"
+      ha-color-form-background: "#F6EDDD"
+      ha-color-form-background-hover: "#F0E4CF"
+      ha-color-form-background-disabled: "#F1E8D8"
+
+      # HA's default primary ramp is blue; buttons, radios, switches and links
+      # read it through --ha-color-fill-primary-* and --ha-color-on-primary-*.
+      # This one is teal, with the primary colour as step 40.
+      ha-color-primary-05: "#00201D"
+      ha-color-primary-10: "#00302B"
+      ha-color-primary-20: "#034A44"
+      ha-color-primary-30: "#06615A"
+      ha-color-primary-40: "#0B7A70"
+      ha-color-primary-50: "#12978B"
+      ha-color-primary-60: "#2FB3A6"
+      ha-color-primary-70: "#6CCDC2"
+      ha-color-primary-80: "#A6E3DB"
+      ha-color-primary-90: "#D3F2EE"
+      ha-color-primary-95: "#E9F9F6"
+      ha-color-focus: "#0B7A70"
+      ha-color-text-link: "#0B7A70"
+      ha-color-text-primary: "#4A3828"
+      ha-color-text-secondary: "#8A7462"
+      ha-color-border-neutral-quiet: "#D9C8B2"
+      ha-color-border-neutral-normal: "#A89580"
+      ha-color-border-neutral-loud: "#5A4636"
+
+      # Tables, code and scrollbars on the settings pages.
+      table-header-background-color: "#F6EDDD"
+      table-row-background-color: "#FFF8EC"
+      table-row-alternative-background-color: "#FBF2E3"
+      data-table-background-color: "#FFF8EC"
+      markdown-code-background-color: "rgba(90,70,54,0.08)"
+      code-editor-background-color: "#FBF2E3"
+      scrollbar-thumb-color: "rgba(90,70,54,0.35)"
