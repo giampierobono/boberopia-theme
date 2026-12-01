@@ -64,7 +64,8 @@ The theme is not in the HACS store yet, so add it as a custom repository.
 
 Pick whichever way suits you; the theme never switches itself on.
 
-- **Per device:** Profile > Theme > **Boberopia**.
+- **Per device:** Profile > Theme > **Boberopia**. This is the reliable way:
+  the theme then stays light whatever the device prefers.
 - **Per view:**
 
   ```yaml
@@ -73,13 +74,20 @@ Pick whichever way suits you; the theme never switches itself on.
       theme: Boberopia
   ```
 
+  A per-view theme looks right only when the device is in light mode or
+  Boberopia is also your profile theme; on a device in dark mode with another
+  profile theme, Home Assistant's dark variables can show through.
+
 - **For everyone, if you wish:** the `frontend.set_theme` action with
   `name: Boberopia` is yours to call, from an automation or Developer tools.
 
 ## Light only
 
-Boberopia has one cozy look and no dark mode. It stays light even when your
-profile is set to dark, and it requires Home Assistant 2025.5.0 or newer.
+Boberopia has one cozy look and no dark mode. When Boberopia is your profile
+theme, it always stays light, even if the device is set to dark. Set only per
+view with `theme: Boberopia`, it looks right just when the device is in light
+mode or Boberopia is also the profile theme. It requires Home Assistant
+2025.5.0 or newer.
 
 ## Palette variables
 
@@ -138,7 +146,9 @@ changes, refresh it with `tools/sync-palette.sh <path-to-boberopia-cards>`.
 The test that compares the snapshot with a `boberopia-cards` checkout next to
 this repo is skipped when there is none. Keep private words out of the repo by
 listing them in `BOBEROPIA_FORBIDDEN_WORDS="word1,word2"` when running the
-tests.
+tests. `tests/fixtures/terminal-theme-keys.json` lists the keys of the
+terminal theme the coverage test compares against: regenerate it from that
+theme's top-level keys plus its `modes.dark` keys, sorted.
 
 `tools/deploy-dev.sh` copies the theme to a Home Assistant for a quick look
 and reloads the themes. Set `BOBEROPIA_THEME_TARGET` (an absolute folder named
