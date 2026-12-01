@@ -93,6 +93,12 @@ The palette test compares the theme with `src/shared/palette.ts` in a
 none. Keep private words out of the repo by listing them in
 `BOBEROPIA_FORBIDDEN_WORDS="word1,word2"` when running the tests.
 
+`tools/deploy-dev.sh` copies the theme to a Home Assistant for a quick look
+and reloads the themes. Set `BOBEROPIA_THEME_TARGET` (an absolute folder named
+`boberopia`, such as `<ha_config>/themes/boberopia`), `HA_URL` and `HA_TOKEN`
+(a long-lived admin token). It prints only the HTTP status. Shell scripts are
+checked with `shellcheck`.
+
 ## License
 
 MIT

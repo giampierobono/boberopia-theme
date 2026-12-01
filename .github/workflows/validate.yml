@@ -20,6 +20,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest pyyaml yamllint
       - run: yamllint themes/ .github/
+      - run: shellcheck tools/*.sh
       - run: pytest -q
 
   hacs:
