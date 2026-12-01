@@ -1,17 +1,23 @@
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+from palette import read_palette  # noqa: E402
 # Git internals, planning scratch and git-ignored tooling output.
 SKIP_DIRS = {".git", ".superpowers", ".venv", ".pytest_cache", "__pycache__"}
 THEME_PATH = ROOT / "themes/boberopia.yaml"
 # The cards repo, checked out next to this one, holds the palette source of truth.
 PALETTE_TS = ROOT.parent / "boberopia-cards/src/shared/palette.ts"
+# Checked-in copy of the cards palette, refreshed with tools/sync-palette.sh.
+SNAPSHOT = ROOT / "tests/fixtures/cards-palette.json"
 FONT_KEYS = (
     "ha-font-family-body",
     "ha-font-family-heading",
@@ -26,23 +32,6 @@ with THEME_PATH.open() as _f:
 
 T = THEME["Boberopia"]
 LIGHT = T["modes"]["light"]
-
-
-def kebab(token):
-    return re.sub(r"[A-Z]", lambda m: "-" + m.group(0).lower(), token)
-
-
-def read_palette():
-    """The `HEX` table of palette.ts as {"boberopia-<kebab>": "#RRGGBB"}."""
-    source = PALETTE_TS.read_text()
-    block = re.search(r"const HEX = \{(.*?)\} as const;", source, re.S)
-    assert block, "HEX table not found in palette.ts"
-    pairs = re.findall(r"^\s*(\w+): '(#[0-9A-Fa-f]{6})',", block.group(1), re.M)
-    assert pairs, "no colours parsed from palette.ts"
-    # Every token line must parse; a value not written as '#RRGGBB' must not vanish silently.
-    token_lines = re.findall(r"^\s*\w+:", block.group(1), re.M)
-    assert len(token_lines) == len(pairs), "a HEX token in palette.ts is not a '#RRGGBB' literal"
-    return {f"boberopia-{kebab(token)}": hex_ for token, hex_ in pairs}
 
 
 def theme_palette():
@@ -72,8 +61,12 @@ def test_only_light_mode():
 
 
 @pytest.mark.skipif(not PALETTE_TS.exists(), reason="boberopia-cards is not checked out next to this repo")
-def test_palette_mirrors_cards():
-    assert theme_palette() == read_palette()
+def test_snapshot_matches_cards():
+    assert json.loads(SNAPSHOT.read_text()) == read_palette(PALETTE_TS)
+
+
+def test_palette_matches_snapshot():
+    assert theme_palette() == json.loads(SNAPSHOT.read_text())
 
 
 def test_palette_is_hex():
@@ -246,5 +239,7 @@ def test_surface_text_contrast(fg, bg):
 
 
 def test_code_syntax_contrast():
-    for key in (k for k in LIGHT if k.startswith("codemirror-")):
+    keys = [k for k in LIGHT if k.startswith("codemirror-")]
+    assert keys, "no codemirror-* keys to check"
+    for key in keys:
         assert contrast(LIGHT[key], LIGHT["code-editor-background-color"]) >= 3, key

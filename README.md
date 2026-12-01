@@ -90,9 +90,11 @@ git config core.hooksPath .githooks
 .venv/bin/yamllint . && .venv/bin/python -m pytest -q
 ```
 
-The palette test compares the theme with `src/shared/palette.ts` in a
-`boberopia-cards` checkout next to this repo, and is skipped when there is
-none. Keep private words out of the repo by listing them in
+The theme palette is checked against `tests/fixtures/cards-palette.json`, a
+snapshot of the cards' `src/shared/palette.ts`. When the cards palette
+changes, refresh it with `tools/sync-palette.sh <path-to-boberopia-cards>`.
+The test that compares the snapshot with a `boberopia-cards` checkout next to
+this repo is skipped when there is none. Keep private words out of the repo by listing them in
 `BOBEROPIA_FORBIDDEN_WORDS="word1,word2"` when running the tests.
 
 `tools/deploy-dev.sh` copies the theme to a Home Assistant for a quick look
