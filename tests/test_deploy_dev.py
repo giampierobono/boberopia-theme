@@ -50,8 +50,15 @@ def run(tmp_path):
     return _run
 
 
+def themes_dir(tmp_path):
+    """The existing parent folder of the deploy target."""
+    themes = tmp_path / "themes"
+    themes.mkdir(exist_ok=True)
+    return themes
+
+
 def test_copies_theme_and_reloads(run, tmp_path):
-    target = tmp_path / "themes/boberopia"
+    target = themes_dir(tmp_path) / "boberopia"
     r = run(target)
     assert r.returncode == 0, r.stderr
     assert r.stdout == "200\n"
@@ -60,8 +67,27 @@ def test_copies_theme_and_reloads(run, tmp_path):
     assert "POST" in r.curl_args
 
 
+def test_redeploys_into_an_existing_target(run, tmp_path):
+    target = themes_dir(tmp_path) / "boberopia"
+    target.mkdir()
+    r = run(target)
+    assert r.returncode == 0, r.stderr
+    assert (target / "boberopia.yaml").read_bytes() == THEME.read_bytes()
+
+
+def test_refuses_missing_parent(run, tmp_path):
+    target = tmp_path / "missing/themes/boberopia"
+    r = run(target)
+    assert r.returncode != 0
+    assert "parent folder" in r.stderr
+    assert "does not exist" in r.stderr
+    assert r.stdout == ""
+    assert not (tmp_path / "missing").exists()
+    assert r.curl_args is None
+
+
 def test_token_never_in_argv_or_output(run, tmp_path):
-    r = run(tmp_path / "themes/boberopia", status="401")
+    r = run(themes_dir(tmp_path) / "boberopia", status="401")
     assert r.returncode != 0
     assert r.stdout == "401\n"
     assert TOKEN not in r.curl_args
@@ -70,14 +96,14 @@ def test_token_never_in_argv_or_output(run, tmp_path):
 
 
 def test_connection_failure_fails(run, tmp_path):
-    r = run(tmp_path / "themes/boberopia", status="000")
+    r = run(themes_dir(tmp_path) / "boberopia", status="000")
     assert r.returncode != 0
     assert r.stdout == "000\n"
 
 
 @pytest.mark.parametrize("missing", ["HA_URL", "HA_TOKEN"])
 def test_needs_ha_url_and_token(run, tmp_path, missing):
-    target = tmp_path / "themes/boberopia"
+    target = themes_dir(tmp_path) / "boberopia"
     r = run(target, **{missing: None})
     assert r.returncode != 0
     assert not target.exists()

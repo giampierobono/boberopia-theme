@@ -95,8 +95,9 @@ none. Keep private words out of the repo by listing them in
 
 `tools/deploy-dev.sh` copies the theme to a Home Assistant for a quick look
 and reloads the themes. Set `BOBEROPIA_THEME_TARGET` (an absolute folder named
-`boberopia`, such as `<ha_config>/themes/boberopia`), `HA_URL` and `HA_TOKEN`
-(a long-lived admin token). It prints only the HTTP status. Shell scripts are
+`boberopia`, such as `<ha_config>/themes/boberopia`; only that folder is
+created, so its parent must already exist), `HA_URL` and `HA_TOKEN` (a
+long-lived admin token). It prints only the HTTP status. Shell scripts are
 checked with `shellcheck`.
 
 ## License

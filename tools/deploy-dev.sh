@@ -3,7 +3,8 @@
 # calls frontend.reload_themes through the Home Assistant REST API.
 #
 # Needs BOBEROPIA_THEME_TARGET (an absolute folder named boberopia, outside any
-# bober-terminal folder, e.g. <ha_config>/themes/boberopia), HA_URL and HA_TOKEN.
+# bober-terminal folder, e.g. <ha_config>/themes/boberopia, whose parent folder
+# already exists), HA_URL and HA_TOKEN.
 # Prints only the HTTP status; the token never reaches argv or the output.
 set -euo pipefail
 
@@ -32,7 +33,10 @@ check_dir "$(realpath -m -- "$target")"
 
 src="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/themes/boberopia.yaml"
 [[ -f $src ]] || die "$src not found"
-mkdir -p -- "$target"
+# Create only the boberopia folder itself; its parent must already exist.
+parent=$(dirname -- "$target")
+[[ -d $parent ]] || die "the parent folder $parent does not exist; create it first"
+[[ -d $target ]] || mkdir -- "$target"
 cp -- "$src" "$target/boberopia.yaml"
 
 # The header is read from stdin, so the token is not visible in the process list.
