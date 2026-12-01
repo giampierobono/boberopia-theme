@@ -6,8 +6,7 @@
 # The palette sits at the top level as --boberopia-* variables, so it applies
 # in every mode and Boberopia Cards can read it. It mirrors the cards' palette
 # hex for hex. Home Assistant's own variables live under `modes: light:`;
-# declaring only a light mode keeps the theme light even when the profile or
-# the device asks for dark mode.
+# the theme is light only.
 
 Boberopia:
   # Palette: the brick card and its text.
@@ -63,7 +62,9 @@ Boberopia:
       paper-font-common-base_-_font-family: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
       mdc-typography-font-family: "'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif"
       primary-text-color: "#4A3828"
-      secondary-text-color: "#8A7462"
+      # Secondary text is a shade darker than the palette's muted brown, so
+      # it reaches WCAG AA (4.5:1) on the cream card.
+      secondary-text-color: "#7A6452"
       disabled-text-color: "#B5A592"
       text-primary-color: "#FFFFFF"
       text-accent-color: "#4A3828"
@@ -77,7 +78,7 @@ Boberopia:
       rgb-primary-color: "11, 122, 112"
       rgb-accent-color: "240, 138, 75"
       rgb-primary-text-color: "74, 56, 40"
-      rgb-secondary-text-color: "138, 116, 98"
+      rgb-secondary-text-color: "122, 100, 82"
       rgb-text-primary-color: "255, 255, 255"
       rgb-card-background-color: "255, 248, 236"
       mdc-theme-primary: "#0B7A70"
@@ -127,7 +128,7 @@ Boberopia:
       mdc-theme-surface: "#FFF8EC"
       mdc-theme-on-surface: "#4A3828"
       mdc-theme-text-primary-on-background: "#4A3828"
-      mdc-theme-text-secondary-on-background: "#8A7462"
+      mdc-theme-text-secondary-on-background: "#7A6452"
       mdc-dialog-heading-ink-color: "#4A3828"
       mdc-dialog-content-ink-color: "#4A3828"
       dialog-backdrop-color: "rgba(74,56,40,0.45)"
@@ -136,7 +137,7 @@ Boberopia:
       input-fill-color: "#F6EDDD"
       input-disabled-fill-color: "#F1E8D8"
       input-ink-color: "#4A3828"
-      input-label-ink-color: "#8A7462"
+      input-label-ink-color: "#7A6452"
       input-disabled-ink-color: "#B5A592"
       input-idle-line-color: "#A89580"
       input-hover-line-color: "#5A4636"
@@ -145,12 +146,12 @@ Boberopia:
       input-dropdown-icon-color: "#8A7462"
       mdc-text-field-fill-color: "#F6EDDD"
       mdc-text-field-ink-color: "#4A3828"
-      mdc-text-field-label-ink-color: "#8A7462"
+      mdc-text-field-label-ink-color: "#7A6452"
       mdc-text-field-idle-line-color: "#A89580"
       mdc-text-field-hover-line-color: "#5A4636"
       mdc-select-fill-color: "#F6EDDD"
       mdc-select-ink-color: "#4A3828"
-      mdc-select-label-ink-color: "#8A7462"
+      mdc-select-label-ink-color: "#7A6452"
       mdc-select-idle-line-color: "#A89580"
       mdc-select-dropdown-icon-color: "#8A7462"
       mdc-checkbox-unchecked-color: "#8A7462"
@@ -185,7 +186,7 @@ Boberopia:
       ha-color-focus: "#0B7A70"
       ha-color-text-link: "#0B7A70"
       ha-color-text-primary: "#4A3828"
-      ha-color-text-secondary: "#8A7462"
+      ha-color-text-secondary: "#7A6452"
       ha-color-border-neutral-quiet: "#D9C8B2"
       ha-color-border-neutral-normal: "#A89580"
       ha-color-border-neutral-loud: "#5A4636"

@@ -39,6 +39,9 @@ def read_palette():
     assert block, "HEX table not found in palette.ts"
     pairs = re.findall(r"^\s*(\w+): '(#[0-9A-Fa-f]{6})',", block.group(1), re.M)
     assert pairs, "no colours parsed from palette.ts"
+    # Every token line must parse; a value not written as '#RRGGBB' must not vanish silently.
+    token_lines = re.findall(r"^\s*\w+:", block.group(1), re.M)
+    assert len(token_lines) == len(pairs), "a HEX token in palette.ts is not a '#RRGGBB' literal"
     return {f"boberopia-{kebab(token)}": hex_ for token, hex_ in pairs}
 
 
@@ -104,7 +107,10 @@ def test_page_and_studs():
 
 def test_text_and_accents():
     assert LIGHT["primary-text-color"] == "#4A3828"
-    assert LIGHT["secondary-text-color"] == "#8A7462"
+    assert LIGHT["secondary-text-color"] == "#7A6452"
+    assert LIGHT["ha-color-text-secondary"] == "#7A6452"
+    # The palette keeps the cards' muted brown; only the HA text variables darken.
+    assert T["boberopia-muted"] == "#8A7462"
     assert LIGHT["primary-color"] == "#0B7A70"
     assert LIGHT["accent-color"] == "#F08A4B"
 
@@ -156,6 +162,8 @@ def test_body_text_contrast():
     ink = LIGHT["primary-text-color"]
     for surface in ("#FFF8EC", "#C6E8C4", "#8FBF68", LIGHT["secondary-background-color"]):
         assert contrast(ink, surface) >= 4.5, surface
+    # Secondary text must reach AA on the cream card too.
+    assert contrast(LIGHT["secondary-text-color"], "#FFF8EC") >= 4.5
     # Text on the primary colour (buttons) and links on cards.
     assert contrast(LIGHT["text-primary-color"], LIGHT["primary-color"]) >= 4.5
     assert contrast(LIGHT["primary-color"], "#FFF8EC") >= 4.5

@@ -12,7 +12,8 @@ view's content. It needs no card-mod.
 - **Cards:** cream `#FFF8EC`, a 3px `#5A4636` outline, a 12px radius and a
   solid `0 7px 0 #5A4636` shadow below, on every standard and third-party card
   that uses `ha-card`.
-- **Text:** ink `#4A3828`, with muted `#8A7462` for secondary text.
+- **Text:** ink `#4A3828`, with a warm brown `#7A6452` for secondary text
+  (a shade darker than the palette's muted `#8A7462`, for readability).
 - **Accents:** teal `#0B7A70` for links, buttons, switches, sliders and the
   focus ring (with a full teal `ha-color-primary-*` ramp), and peach-orange
   `#F08A4B` as the accent.
@@ -26,8 +27,7 @@ view's content. It needs no card-mod.
 - **Forms, dialogs, tables:** warm cream surfaces and brown borders instead of
   Home Assistant's greys and blues.
 
-The theme is light only: it stays light even when the profile or the device is
-in dark mode. It requires Home Assistant 2025.5.0 or newer.
+The theme is light only. It requires Home Assistant 2025.5.0 or newer.
 
 ## Installation
 
