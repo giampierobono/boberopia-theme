@@ -18,12 +18,15 @@ def read_palette(path):
     """The `HEX` table of palette.ts as {"boberopia-<kebab>": "#RRGGBB"}."""
     source = Path(path).read_text()
     block = re.search(r"const HEX = \{(.*?)\} as const;", source, re.S)
-    assert block, "HEX table not found in palette.ts"
+    if not block:
+        raise ValueError("HEX table not found in palette.ts")
     pairs = re.findall(r"^\s*(\w+): '(#[0-9A-Fa-f]{6})',", block.group(1), re.M)
-    assert pairs, "no colours parsed from palette.ts"
+    if not pairs:
+        raise ValueError("no colours parsed from palette.ts")
     # Every token line must parse; a value not written as '#RRGGBB' must not vanish silently.
     token_lines = re.findall(r"^\s*\w+:", block.group(1), re.M)
-    assert len(token_lines) == len(pairs), "a HEX token in palette.ts is not a '#RRGGBB' literal"
+    if len(token_lines) != len(pairs):
+        raise ValueError("a HEX token in palette.ts is not a '#RRGGBB' literal")
     return {f"boberopia-{kebab(token)}": hex_ for token, hex_ in pairs}
 
 

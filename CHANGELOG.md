@@ -9,4 +9,3 @@
 - It sets the `--boberopia-*` palette used by Boberopia Cards.
 - It styles forms, dialogs and tables with warm cream surfaces and brown borders.
 - It names a rounded font stack (Fredoka first) and needs no card-mod.
-- The README lists every palette variable with its colour and use, and explains the HACS custom repository install.

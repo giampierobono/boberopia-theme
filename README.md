@@ -27,8 +27,8 @@ view's content. It needs no card-mod, and it exposes its palette as
 - **States:** butter-yellow when on, soft brown when off, faded beige when
   unavailable; covers are leaf green when open and wood when closed.
 - **Font:** `'Fredoka', 'Nunito', 'Segoe UI Rounded', system-ui, sans-serif`.
-  The theme only names the font. Boberopia Cards registers Fredoka on the page;
-  without the cards, the rounded fallbacks show.
+  The theme only names the font. Boberopia Cards registers Fredoka on the
+  page; without the cards, the rounded fallbacks show.
 - **Forms, dialogs, tables:** warm cream surfaces and brown borders instead of
   Home Assistant's greys and blues.
 
@@ -51,7 +51,7 @@ restart Home Assistant.
 The theme is not in the HACS store yet, so add it as a custom repository.
 
 1. In HACS, open the menu and choose **Custom repositories**.
-2. Add this repository's GitHub address with category **Theme**.
+2. Add `https://github.com/giampierobono/boberopia-theme` with category **Theme**.
 3. Install **Boberopia** and restart Home Assistant (or reload themes).
 
 ### Manual
