@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] - 2026-12-07
 
 - The Boberopia theme: a mint stud page, cream brick cards with a warm outline and solid shadow, a leaf-green header, a cream sidebar and rounded type.
 - It recolours Home Assistant's own controls in teal and peach-orange: buttons, switches, sliders, the focus ring and links.
