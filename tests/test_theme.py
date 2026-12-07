@@ -275,3 +275,28 @@ def test_readme_lists_every_palette_token():
     snapshot = json.loads(SNAPSHOT.read_text())
     missing = [key for key in snapshot if f"`--{key}`" not in readme]
     assert not missing, missing
+
+
+# Markdown images: ![alt](path) and <img src="path">.
+MD_IMAGE = re.compile(r'!\[[^\]]*\]\(([^)\s]+)\)|<img\s[^>]*src="([^"]+)"')
+
+
+def _markdown_files():
+    for path in sorted(ROOT.rglob("*.md")):
+        if not SKIP_DIRS.intersection(path.relative_to(ROOT).parts):
+            yield path
+
+
+def test_markdown_images_exist():
+    seen = 0
+    for md in _markdown_files():
+        for match in MD_IMAGE.finditer(md.read_text()):
+            target = match.group(1) or match.group(2)
+            if re.match(r"^[a-z]+:", target, re.I):
+                continue
+            path = (md.parent / target).resolve()
+            seen += 1
+            assert ROOT in path.parents, f"{md.name}: {target} points outside the repo"
+            assert path.is_file(), f"{md.name}: {target} does not exist"
+    # The README shows the dashboard, settings and phone screenshots.
+    assert seen >= 3

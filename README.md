@@ -9,11 +9,11 @@ view's content. It needs no card-mod, and it exposes its palette as
 
 ## Screenshots
 
-![Boberopia on a dashboard](docs/images/dashboard.png)
+![Boberopia on the Home Assistant overview dashboard: the mint studded page, cream brick cards for the areas and summaries, the leaf-green header and the cream sidebar](docs/images/dashboard.png)
 
-![Boberopia on the settings pages](docs/images/settings.png)
+![Boberopia on the Home information settings page: cream cards with brick shadows, soft cream fields and a mint highlight on the chosen option](docs/images/settings.png)
 
-![Boberopia on a phone](docs/images/mobile.png)
+![Boberopia on a phone: the overview dashboard with summaries in two columns and the area cards below](docs/images/mobile.png)
 
 All screenshots come from a throwaway demo instance, with the stock Home
 Assistant cards and without card-mod installed: the theme needs nothing else.
@@ -103,9 +103,8 @@ mode or Boberopia is also the profile theme. It requires Home Assistant
 
 ## Optional extras with card-mod
 
-None needed. Bober Terminal uses card-mod for its scanlines and card headers;
-Boberopia draws its brick cards, stud pattern and colours with plain theme
-variables, so it looks complete without
+None needed. Boberopia draws its brick cards, stud pattern and colours with
+plain theme variables, so it looks complete without
 [card-mod](https://github.com/thomasloven/lovelace-card-mod). With card-mod
 installed nothing changes, and Boberopia Cards style themselves either way.
 
@@ -117,26 +116,26 @@ palette, hex for hex.
 
 | Variable | Value | Used for |
 | --- | --- | --- |
-| `--boberopia-alert` | `#E8655A` | Energy bars when something needs you. |
-| `--boberopia-beige` | `#E6D8C3` | Button fill, and the dusty look of idle or unavailable devices. |
-| `--boberopia-butter` | `#FFE08A` | Button fill, and the glow of things that are on. |
+| `--boberopia-alert` | `#E8655A` | Energy bars, text and outlines when something needs you; the `r` markup class. |
+| `--boberopia-beige` | `#E6D8C3` | Bricks of things that are off or unavailable, empty bars. |
+| `--boberopia-butter` | `#FFE08A` | Bricks and pills of things that are on. |
 | `--boberopia-card` | `#FFF8EC` | The card surface. |
 | `--boberopia-cheek` | `#FF9FA8` | The creatures' blush. |
 | `--boberopia-cream` | `#FFF8EC` | Button fill. |
 | `--boberopia-fine` | `#7FC77F` | Energy bars when all is fine. |
-| `--boberopia-heat-ink` | `#C25E22` | A readable orange on cream, for warm text and icons. |
-| `--boberopia-ink` | `#4A3828` | Main text on cards. |
+| `--boberopia-heat-ink` | `#C25E22` | Warm text and icons that read on cream; the `a` markup class. |
+| `--boberopia-ink` | `#4A3828` | Main text. |
 | `--boberopia-leaf` | `#C8E6A0` | Garden decoration: leaves. |
 | `--boberopia-leaf-dark` | `#B5DC8A` | Garden decoration: darker leaves. |
-| `--boberopia-leaf-ink` | `#3F8A3D` | A readable green on cream, for green text and icons. |
-| `--boberopia-mint` | `#BDE7C8` | Button fill. |
-| `--boberopia-muted` | `#8A7462` | Muted text in the palette; the theme uses a slightly darker brown for secondary text. |
-| `--boberopia-outline` | `#5A4636` | The card outline and the colour of its solid shadow. |
-| `--boberopia-page` | `#C6E8C4` | The mint page behind the cards, with its white studs. |
-| `--boberopia-peach` | `#FFCBA8` | Button fill. |
+| `--boberopia-leaf-ink` | `#3F8A3D` | Green text and icons that read on cream; the `g` markup class. |
+| `--boberopia-mint` | `#BDE7C8` | Button fill, the tolerance band, the vacuum dock. |
+| `--boberopia-muted` | `#8A7462` | Labels, secondary text, the `d` markup class; the theme uses a slightly darker brown for its own secondary text. |
+| `--boberopia-outline` | `#5A4636` | The card outline and its solid brick shadow, and the creatures' outline. |
+| `--boberopia-page` | `#C6E8C4` | The mint page behind the cards; the theme paints it, with its white studs. |
+| `--boberopia-peach` | `#FFCBA8` | Button fill, and rows at fault. |
 | `--boberopia-petal` | `#FFB7C5` | Garden decoration: petals. |
 | `--boberopia-sky` | `#A9DCF5` | Garden decoration: sky. |
-| `--boberopia-sky-dark` | `#2F7FB5` | A deep sky blue that reads on cream, for blue text and icons. |
+| `--boberopia-sky-dark` | `#2F7FB5` | Blue text and icons that read on cream; the `c` markup class. |
 | `--boberopia-sky-light` | `#E4F6FD` | Garden decoration: pale sky. |
 | `--boberopia-watch` | `#F2C94C` | Energy bars when something deserves an eye. |
 | `--boberopia-wood` | `#C8956A` | Garden decoration: window wood. |
@@ -166,9 +165,11 @@ changes, refresh it with `tools/sync-palette.sh <path-to-boberopia-cards>`.
 The test that compares the snapshot with a `boberopia-cards` checkout next to
 this repo is skipped when there is none. Keep private words out of the repo by
 listing them in `BOBEROPIA_FORBIDDEN_WORDS="word1,word2"` when running the
-tests. `tests/fixtures/terminal-theme-keys.json` lists the keys of the
-terminal theme the coverage test compares against: regenerate it from that
-theme's top-level keys plus its `modes.dark` keys, sorted.
+tests. `tests/fixtures/terminal-theme-keys.json` lists the keys of
+[bober-terminal-theme](https://github.com/giampierobono/bober-terminal-theme),
+the sibling theme the coverage test compares against, so Boberopia styles at
+least everything it styles: regenerate the file from that theme's top-level
+keys plus its `modes.dark` keys, sorted.
 
 `tools/deploy-dev.sh` copies the theme to a Home Assistant for a quick look
 and reloads the themes. Set `BOBEROPIA_THEME_TARGET` (an absolute folder named
