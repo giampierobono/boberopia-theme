@@ -3,7 +3,7 @@
 #   git config core.hooksPath .githooks
 set -e
 BIN=.venv/bin
-[ -x "$BIN/python" ] || { echo "pre-commit: create .venv first (see README, Contributing)" >&2; exit 1; }
+[ -x "$BIN/python" ] || { echo "pre-commit: create .venv first (see README, Development)" >&2; exit 1; }
 "$BIN/yamllint" .
 shellcheck tools/*.sh
 "$BIN/python" -m pytest -q

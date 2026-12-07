@@ -9,7 +9,16 @@ view's content. It needs no card-mod, and it exposes its palette as
 
 ## Screenshots
 
-<!-- screenshots: plan 5 -->
+![Boberopia on a dashboard](docs/images/dashboard.png)
+
+![Boberopia on the settings pages](docs/images/settings.png)
+
+![Boberopia on a phone](docs/images/mobile.png)
+
+All screenshots come from a throwaway demo instance, with the stock Home
+Assistant cards and without card-mod installed: the theme needs nothing else.
+With [Boberopia Cards](https://github.com/giampierobono/boberopia-cards) the
+creatures move in too.
 
 ## What it sets
 
@@ -36,7 +45,7 @@ view's content. It needs no card-mod, and it exposes its palette as
 
 ### Prerequisite
 
-The theme appears only if `configuration.yaml` loads themes:
+HACS only copies the file into `<config>/themes/boberopia/`. The theme appears only if `configuration.yaml` loads themes:
 
 ```yaml
 frontend:
@@ -53,6 +62,9 @@ The theme is not in the HACS store yet, so add it as a custom repository.
 1. In HACS, open the menu and choose **Custom repositories**.
 2. Add `https://github.com/giampierobono/boberopia-theme` with category **Theme**.
 3. Install **Boberopia** and restart Home Assistant (or reload themes).
+
+Once the theme is accepted into the HACS default store, you can skip step 2 and
+find it by searching for "Boberopia".
 
 ### Manual
 
@@ -89,6 +101,14 @@ view with `theme: Boberopia`, it looks right just when the device is in light
 mode or Boberopia is also the profile theme. It requires Home Assistant
 2025.5.0 or newer.
 
+## Optional extras with card-mod
+
+None needed. Bober Terminal uses card-mod for its scanlines and card headers;
+Boberopia draws its brick cards, stud pattern and colours with plain theme
+variables, so it looks complete without
+[card-mod](https://github.com/thomasloven/lovelace-card-mod). With card-mod
+installed nothing changes, and Boberopia Cards style themselves either way.
+
 ## Palette variables
 
 The palette is exposed at the top level of the theme as `--boberopia-*` CSS
@@ -121,7 +141,7 @@ palette, hex for hex.
 | `--boberopia-watch` | `#F2C94C` | Energy bars when something deserves an eye. |
 | `--boberopia-wood` | `#C8956A` | Garden decoration: window wood. |
 
-## Works with or without Boberopia Cards
+## Pairs with Boberopia Cards
 
 [Boberopia Cards](https://github.com/giampierobono/boberopia-cards) is the
 companion card set, with original creatures living on the cards. The cards read
@@ -130,7 +150,7 @@ without the theme, and the theme looks right without the cards (the rounded
 fallback fonts show instead of Fredoka). Together, the theme brings the rest of
 the frontend along.
 
-## Contributing
+## Development
 
 Small fixes and kind suggestions are welcome as issues or pull requests.
 
