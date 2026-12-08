@@ -43,6 +43,8 @@ creatures move in too.
 
 ## Installation
 
+Requires Home Assistant 2025.5 or later.
+
 ### Prerequisite
 
 HACS only copies the file into `<config>/themes/boberopia/`. The theme appears only if `configuration.yaml` loads themes:
@@ -98,8 +100,7 @@ Pick whichever way suits you; the theme never switches itself on.
 Boberopia has one cozy look and no dark mode. When Boberopia is your profile
 theme, it always stays light, even if the device is set to dark. Set only per
 view with `theme: Boberopia`, it looks right just when the device is in light
-mode or Boberopia is also the profile theme. It requires Home Assistant
-2025.5.0 or newer.
+mode or Boberopia is also the profile theme.
 
 ## Optional extras with card-mod
 
