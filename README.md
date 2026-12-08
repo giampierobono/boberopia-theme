@@ -7,6 +7,12 @@ a cream sidebar and rounded type. Set app-wide, it restyles the whole frontend
 view's content. It needs no card-mod, and it exposes its palette as
 `--boberopia-*` CSS variables.
 
+[![HACS: custom repository](https://img.shields.io/badge/HACS-custom%20repository-41BDF5)](#hacs-as-a-custom-repository)
+[![Release](https://img.shields.io/github/v/release/giampierobono/boberopia-theme?color=7FC77F)](https://github.com/giampierobono/boberopia-theme/releases/latest)
+[![Validate](https://github.com/giampierobono/boberopia-theme/actions/workflows/validate.yml/badge.svg)](https://github.com/giampierobono/boberopia-theme/actions/workflows/validate.yml)
+[![Home Assistant 2025.5+](https://img.shields.io/badge/Home%20Assistant-2025.5%2B-18BCF2)](https://www.home-assistant.io/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-7FC77F)](LICENSE)
+
 ## Screenshots
 
 ![Boberopia on the Home Assistant overview dashboard: the mint studded page, cream brick cards for the areas and summaries, the leaf-green header and the cream sidebar](docs/images/dashboard.png)
