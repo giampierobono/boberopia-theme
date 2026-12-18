@@ -65,7 +65,8 @@ restart Home Assistant.
 
 ### HACS
 
-1. In HACS, search for **Boberopia**.
+1. In HACS (**Settings → Marketplace** on recent Home Assistant versions), search for
+   **Boberopia**.
 2. Download it and restart Home Assistant (or reload themes).
 
 ### Manual
